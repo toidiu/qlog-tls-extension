@@ -103,6 +103,7 @@ this specification.
 
 | Name value                            | Importance |  Definition |
 |:--------------------------------------|:-----------| :------------|
+| tls:accepted                | Core       | {{tls-accepted}} |
 | tls:alpn_information         | Core       | {{tls-alpninformation}} |
 {: #tls-events title="TLS Events"}
 
@@ -126,6 +127,25 @@ Security, and Recovery are purely for readability.
 # TLS Events {#tls-ev}
 
 TODO: fill in other events besides ALPN
+
+## accepted {#tls-accepted}
+
+The `accepted` qlog event logs when an endpoint sends its Handshake Finish message. The event signals that the endpoint has completed the handshake and established keys for the TLS Record protocol. The Client logs it when sending its ClientFinish and the Server logs it sending its ServerFinish. The event has Core importance level and the Application must log this event.
+
+The `alpn` and `sni` fields indicate the value negotiated for the TLS connection. The Application SHOULD emit these fields.
+
+~~~ cddl
+TLSAccepted = {
+    ; https://datatracker.ietf.org/doc/html/rfc7301
+    ? alpn: [* ALPNIdentifier]
+
+    ; https://datatracker.ietf.org/doc/html/rfc6066#section-3
+    ? sni: text
+
+    * $$tls-accepted-extension
+}
+~~~
+{: #tls-accepted-def title="TLSAccepted definition"}
 
 ## alpn_information {#tls-alpninformation}
 
